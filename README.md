@@ -7,7 +7,7 @@
 
 **ScribeAI** is a full-stack real-time audio transcription application that captures audio from microphones, browser tabs (Google Meet/Zoom), or screen recordings, transcribes it using AI, and generates intelligent meeting summaries with action items and key decisions.
 
-🎥 **[Watch Demo Video](#)** | 🚀 **[Live Demo](#)**
+🎥 **[Watch Demo Video](https://youtu.be/cOMVOJrFWio)** | 🚀 **[Live Demo](#)**
 
 ---
 
@@ -934,7 +934,7 @@ MIT License - Built for AttackCapital Assignment
 
 ## 🎥 Video Walkthrough
 
-[Video Link Here] - 3-5 minute demo showing:
+[Video Link Here] - [https://youtu.be/cOMVOJrFWio]:
 
 1. Sign up / Sign in
 2. Start recording with microphone
