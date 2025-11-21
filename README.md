@@ -432,7 +432,7 @@ MIT License - Educational Project
 
 ## 👨‍💻 Developer
 
-**Shaurya Singh**  
+**Shaurya Shakya**  
 GitHub: [@shaurya-8055](https://github.com/shaurya-8055)
 
 ---
