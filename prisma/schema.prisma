@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// User model for authentication
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  recordingSessions  RecordingSession[]
+  authSessions       AuthSession[]
+  
+  @@map("users")
+}
+
+/// Better Auth session model
+model AuthSession {
+  id        String   @id @default(cuid())
+  userId    String
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@map("auth_sessions")
+}
+
+/// Recording session model
+model RecordingSession {
+  id          String        @id @default(cuid())
+  userId      String
+  title       String?
+  status      SessionStatus @default(RECORDING)
+  audioSource AudioSource   @default(MICROPHONE)
+  duration    Int           @default(0) // in seconds
+  transcript  String?       @db.Text
+  summary     String?       @db.Text
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  completedAt DateTime?
+  
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chunks      Chunk[]
+  
+  @@index([userId])
+  @@index([status])
+  @@map("recording_sessions")
+}
+
+/// Audio chunk model for incremental transcription
+model Chunk {
+  id          String           @id @default(cuid())
+  sessionId   String
+  sequence    Int
+  transcript  String?          @db.Text
+  timestamp   Int              // offset in seconds from session start
+  createdAt   DateTime         @default(now())
+  
+  session     RecordingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  
+  @@unique([sessionId, sequence])
+  @@index([sessionId])
+  @@map("chunks")
+}
+
+enum SessionStatus {
+  RECORDING
+  PAUSED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum AudioSource {
+  MICROPHONE
+  TAB_SHARE
+  SCREEN_SHARE
+}
